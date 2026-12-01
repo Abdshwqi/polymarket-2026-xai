@@ -1,0 +1,83 @@
+{
+  "best_model_name": "Random Forest",
+  "feature_columns": [
+    "prob_24h",
+    "logit_prob_24h",
+    "prob_48h",
+    "prob_72h",
+    "momentum_24h",
+    "momentum_48h",
+    "abs_momentum_24h",
+    "volatility_24h",
+    "volatility_72h",
+    "volatility_overall",
+    "max_hourly_jump",
+    "shock_count",
+    "late_shock_flag",
+    "return_autocorr_lag1",
+    "distance_from_50",
+    "prob_entropy",
+    "log_volume",
+    "log_liquidity",
+    "volume_to_liquidity_ratio",
+    "duration_hours"
+  ],
+  "feature_display_names": {
+    "prob_24h": "Crowd Implied Prob (T-24h)",
+    "logit_prob_24h": "Logit Crowd Prob (T-24h)",
+    "prob_48h": "Implied Prob (T-48h)",
+    "prob_72h": "Implied Prob (T-72h)",
+    "momentum_24h": "24h Price Momentum",
+    "momentum_48h": "48h Price Momentum",
+    "abs_momentum_24h": "Abs 24h Momentum",
+    "volatility_24h": "24h Rolling Volatility",
+    "volatility_72h": "72h Rolling Volatility",
+    "volatility_overall": "Overall Hourly Volatility",
+    "max_hourly_jump": "Max Single-Hour Jump",
+    "shock_count": "Price Shock Count (|dp|>=0.10)",
+    "late_shock_flag": "Late 24h Shock Indicator",
+    "return_autocorr_lag1": "Return Lag-1 Autocorrelation",
+    "distance_from_50": "Distance from 50% Uncertainty",
+    "prob_entropy": "Shannon Price Entropy",
+    "log_volume": "Log Trading Volume (USD)",
+    "log_liquidity": "Log Market Liquidity (USD)",
+    "volume_to_liquidity_ratio": "Volume-to-Liquidity Ratio",
+    "duration_hours": "Active Trading Duration (h)"
+  },
+  "train_size": 1120,
+  "test_size": 280,
+  "positive_rate_test": 0.30357142857142855,
+  "shap_base_value": 0.30518303571428573,
+  "best_hyperparameters": {
+    "Logistic Regression": {
+      "clf__l1_ratio": 0.0,
+      "clf__C": 0.05
+    },
+    "Random Forest": {
+      "clf__n_estimators": 200,
+      "clf__min_samples_leaf": 10,
+      "clf__max_features": 0.5,
+      "clf__max_depth": 4
+    },
+    "XGBoost": {
+      "clf__subsample": 0.85,
+      "clf__reg_lambda": 2.0,
+      "clf__reg_alpha": 2.0,
+      "clf__n_estimators": 150,
+      "clf__min_child_weight": 10,
+      "clf__max_depth": 2,
+      "clf__learning_rate": 0.05,
+      "clf__colsample_bytree": 0.85
+    },
+    "LightGBM": {
+      "clf__subsample": 0.75,
+      "clf__reg_lambda": 5.0,
+      "clf__num_leaves": 7,
+      "clf__n_estimators": 80,
+      "clf__min_child_samples": 15,
+      "clf__max_depth": 5,
+      "clf__learning_rate": 0.05,
+      "clf__colsample_bytree": 0.75
+    }
+  }
+}
